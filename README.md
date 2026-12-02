@@ -71,6 +71,10 @@ Requires a running Redis instance (set `REDIS_URL` in `.env`).
 | `PATCH /crm/opportunity/project/:id` | `/services/data/v65.0/sobjects/Opportunity/Balo_Id__c/:id` | PATCH |
 | `PATCH /crm/project-expert/:id` | `/services/data/v65.0/sobjects/Project__c/Balo_Id__c/:id` | PATCH |
 | `PATCH /crm/consultation/:id` | `/services/data/v65.0/sobjects/Consultation__c/Balo_Id__c/:id` | PATCH |
+| `PATCH /crm/assumption/:id` | `/services/data/v65.0/sobjects/Assumption__c/Balo_Id__c/:id` | PATCH |
+| `PATCH /crm/exclusion/:id` | `/services/data/v65.0/sobjects/Exclusion__c/Balo_Id__c/:id` | PATCH |
+| `PATCH /crm/additional-term/:id` | `/services/data/v65.0/sobjects/Additional_Term__c/Balo_Id__c/:id` | PATCH |
+| `PATCH /crm/deliverable/:id` | `/services/data/v65.0/sobjects/Deliverable__c/Balo_Id__c/:id` | PATCH |
 
 ### System routes
 
@@ -78,6 +82,7 @@ Requires a running Redis instance (set `REDIS_URL` in `.env`).
 |---|---|---|
 | `GET /health` | None | Returns `200 { status: "ok" }` |
 | `GET /admin/queues` | Basic auth | Bull Board queue dashboard |
+| `POST /crm/jobs/status` | Bearer | Body `{ids: [jobId]}` (max 500): BullMQ state + failedReason per job, so the sync can see what Salesforce actually did with a 202'd send |
 
 All CRM routes return `202 Accepted` with `{ accepted: true, jobId: "..." }`.
 

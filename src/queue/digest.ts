@@ -30,6 +30,7 @@ export async function processDigest(_job: Job): Promise<void> {
     '/crm/booking': 0,
     '/crm/consultation/:id': 0,
     '/crm/opportunity/*': 0,
+    'proposal items': 0,
     'other': 0,
   };
 
@@ -42,6 +43,8 @@ export async function processDigest(_job: Job): Promise<void> {
       categories['/crm/consultation/:id'] += count;
     } else if (route.includes('/crm/opportunity')) {
       categories['/crm/opportunity/*'] += count;
+    } else if (/\/crm\/(assumption|exclusion|additional-term|deliverable)\//.test(route)) {
+      categories['proposal items'] += count;
     } else {
       categories['other'] += count;
     }

@@ -53,6 +53,32 @@ const UPSERT_ROUTES: UpsertRouteConfig[] = [
     sobject: 'Consultation__c',
     externalIdField: 'Balo_Id__c',
   },
+  // Proposal line items. Each is a child of Project__c (the per-expert proposal,
+  // /crm/project-expert), linked via Project__r: { Balo_Id__c: "<requestId>-<expertUserId>" }.
+  {
+    path: '/crm/assumption/:id',
+    route: 'PATCH /crm/assumption/:id',
+    sobject: 'Assumption__c',
+    externalIdField: 'Balo_Id__c',
+  },
+  {
+    path: '/crm/exclusion/:id',
+    route: 'PATCH /crm/exclusion/:id',
+    sobject: 'Exclusion__c',
+    externalIdField: 'Balo_Id__c',
+  },
+  {
+    path: '/crm/additional-term/:id',
+    route: 'PATCH /crm/additional-term/:id',
+    sobject: 'Additional_Term__c',
+    externalIdField: 'Balo_Id__c',
+  },
+  {
+    path: '/crm/deliverable/:id',
+    route: 'PATCH /crm/deliverable/:id',
+    sobject: 'Deliverable__c',
+    externalIdField: 'Balo_Id__c',
+  },
 ];
 
 export default async function upsertRoutes(fastify: FastifyInstance): Promise<void> {

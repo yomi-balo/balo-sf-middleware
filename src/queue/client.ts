@@ -50,6 +50,10 @@ export const ALL_ROUTES = [
   'PATCH /crm/opportunity/project/:id',
   'PATCH /crm/project-expert/:id',
   'PATCH /crm/consultation/:id',
+  'PATCH /crm/assumption/:id',
+  'PATCH /crm/exclusion/:id',
+  'PATCH /crm/additional-term/:id',
+  'PATCH /crm/deliverable/:id',
 ];
 
 /** Returns the given Date's date in AEST/AEDT (Australia/Sydney) as YYYY-MM-DD, DST-aware. */
