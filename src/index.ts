@@ -6,6 +6,7 @@ import healthRoute from './routes/health.js';
 import prospectRoute from './routes/prospect.js';
 import bookingRoute from './routes/booking.js';
 import upsertRoutes from './routes/upsert.js';
+import jobsRoutes from './routes/jobs.js';
 import adminPlugin from './admin.js';
 import { sfDigestQueue, redis } from './queue/client.js';
 import { startWorkers } from './queue/worker.js';
@@ -40,6 +41,7 @@ async function main(): Promise<void> {
     await crm.register(prospectRoute);
     await crm.register(bookingRoute);
     await crm.register(upsertRoutes);
+    await crm.register(jobsRoutes);
   });
 
   // --- Start BullMQ workers ---

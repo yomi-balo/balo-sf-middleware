@@ -277,7 +277,11 @@ export async function processSfForward(job: Job<SfForwardJob>): Promise<void> {
     await redis.incr(failedKey);
     await redis.expire(failedKey, STATS_TTL);
 
-    throw new UnrecoverableError(`Salesforce returned ${result.status}`);
+    // Detail goes into job.failedReason, which POST /crm/jobs/status reports back
+    // to the sync. Keep the "Salesforce returned <status>" prefix (worker.ts parses it).
+    throw new UnrecoverableError(
+      `Salesforce returned ${result.status}: ${sfErrorDetail}`.slice(0, 500),
+    );
   }
 
   // 7. Handle 5xx / other — retryable error
